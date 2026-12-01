@@ -1,0 +1,35 @@
+@ApiFarmacia_HostAddress = http://localhost:5166
+
+GET {{ApiFarmacia_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Criar uma categoria
+POST {{ApiFarmacia_HostAddress}}/api/Categorias
+Content-Type: application/json
+
+{
+  "nome": "Analgésicos"
+}
+
+### Listar categorias com os produtos de cada uma
+GET {{ApiFarmacia_HostAddress}}/api/Categorias
+
+### Buscar uma categoria com os produtos dela
+GET {{ApiFarmacia_HostAddress}}/api/Categorias/1
+
+### Criar um produto ligado à categoria 1
+POST {{ApiFarmacia_HostAddress}}/api/Produtos
+Content-Type: application/json
+
+{
+  "nome": "Dipirona 500mg",
+  "preco": 8.90,
+  "quantidade": 50,
+  "exigeReceita": false,
+  "categoriaId": 1
+}
+
+### Remover a categoria (os produtos ficam sem categoria)
+DELETE {{ApiFarmacia_HostAddress}}/api/Categorias/1
