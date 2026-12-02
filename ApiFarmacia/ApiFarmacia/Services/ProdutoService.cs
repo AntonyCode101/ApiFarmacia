@@ -71,12 +71,4 @@ public class ProdutoService : IProdutoService
 
         return true;
     }
-
-    //private async Task ValidarRegrasAsync(Produto produto, int? idIgnorado)
-    //{
-      //if (await _repositorio.ExisteAsync(produto.Nome, idIgnorado))
-        //{
-          //  throw new RegraDeNegocioException("Já existe um produto com esse nome e preço.");
-        //}
-    //}
 }
