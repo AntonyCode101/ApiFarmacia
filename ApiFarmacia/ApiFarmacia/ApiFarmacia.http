@@ -1,8 +1,4 @@
 @ApiFarmacia_HostAddress = http://localhost:5166
-
-GET {{ApiFarmacia_HostAddress}}/weatherforecast/
-Accept: application/json
-
 ###
 
 ### Criar uma categoria
