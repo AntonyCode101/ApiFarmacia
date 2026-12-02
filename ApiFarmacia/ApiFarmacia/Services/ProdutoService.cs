@@ -16,7 +16,7 @@ public class ProdutoService : IProdutoService
         return await _repositorio.ListarAsync();
     }
 
-    // Devolve null quando o jogo não existe
+    // Devolve null quando o produto não existe
     public async Task<Produto?> ObterAsync(int id)
     {
         return await _repositorio.ObterAsync(id);
@@ -33,40 +33,40 @@ public class ProdutoService : IProdutoService
         return produto;
     }
 
-    // Devolve false quando o jogo não existe
+    // Devolve false quando o produto não existe
     public async Task<bool> AtualizarAsync(int id, Produto produtoAtualizado)
     {
-        var jogo = await _repositorio.ObterAsync(id);
+        var produto = await _repositorio.ObterAsync(id);
 
-        if (jogo is null)
+        if (produto is null)
         {
             return false;
         }
 
         //await ValidarRegrasAsync(produtoAtualizado, idIgnorado: id);
 
-        jogo.Nome = produtoAtualizado.Nome;
-        jogo.Preco = produtoAtualizado.Preco;
-        jogo.Quantidade = produtoAtualizado.Quantidade;
-        jogo.exigeReceita = produtoAtualizado.exigeReceita;
-        jogo.CategoriaId = produtoAtualizado.CategoriaId;
+        produto.Nome = produtoAtualizado.Nome;
+        produto.Preco = produtoAtualizado.Preco;
+        produto.Quantidade = produtoAtualizado.Quantidade;
+        produto.exigeReceita = produtoAtualizado.exigeReceita;
+        produto.CategoriaId = produtoAtualizado.CategoriaId;
 
         await _repositorio.SalvarAsync();
 
         return true;
     }
 
-    // Devolve false quando o jogo não existe
+    // Devolve false quando o produto não existe
     public async Task<bool> RemoverAsync(int id)
     {
-        var jogo = await _repositorio.ObterAsync(id);
+        var produto = await _repositorio.ObterAsync(id);
 
-        if (jogo is null)
+        if (produto is null)
         {
             return false;
         }
 
-        _repositorio.Remover(jogo);
+        _repositorio.Remover(produto);
         await _repositorio.SalvarAsync();
 
         return true;
